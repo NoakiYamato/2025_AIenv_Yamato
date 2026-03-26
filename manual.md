@@ -141,6 +141,11 @@ docker run --rm --gpus all nvidia/cuda:12.3.2-runtime-ubuntu22.04 nvidia-smi
 ```
 ここで RTX 2080 Ti が表示されれば成功
 
+権限がないとエラーが出る場合は下記実行後再起動して再挑戦
+```
+sudo usermod -aG docker $USER
+```
+
 ## 2.5 PyTorch GPUテスト
 ```
 docker run --rm -it --gpus all pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime python
@@ -292,6 +297,8 @@ XFCEをインストール
 ```
 sudo apt install -y xfce4 xfce4-goodies
 ```
+lightdmを選択
+
 セッションを設定
 ```
 echo xfce4-session > ~/.xsession
@@ -311,6 +318,15 @@ terminalはXfce terminalでないと起動しない．
 「Windows app」側でログアウトしておかないと，画面を閉じてもセッションは残り続ける．
 Ubuntu側とRDP側で同じアカウントでログインするとディスプレイの出力先が混同されるので注意
 
+出力がおかしな場合はUbuntu側でセッションを終了させると良い
+下記コマンドでセッションを確認
+```
+loginctl list-sessions
+```
+セッション番号c3を終了させる場合
+```
+loginctl terminate-session c3
+```
 
 ---
 # 4. smbによるフォルダ共有の設定
